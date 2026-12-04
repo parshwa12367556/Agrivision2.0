@@ -1,0 +1,8 @@
+# Check the runtime-provided torch and torchvision before installation.
+-e .
+ultralytics==8.3.78
+numpy==2.1.1
+opencv-python==4.11.0.86
+pandas==2.2.3
+Pillow==11.2.1
+scikit-learn==1.6.1

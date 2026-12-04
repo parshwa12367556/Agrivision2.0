@@ -1,0 +1,14 @@
+crop_id: groundnut
+model: yolov8n-cls
+task: classify
+dataset_root: data/processed/groundnut
+imgsz: 224
+epochs: 50
+batch: 16
+device: 0
+seed: 42
+optimizer: AdamW
+patience: 10
+val: true
+save: true
+deterministic: true

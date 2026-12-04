@@ -1,0 +1,9 @@
+# Research methodology
+
+Acquire each dataset only after reviewing publisher, version, citation and terms. Preserve original archives and raw files in immutable source directories. Work from copies. Verify SHA-256, inspect archive paths before extraction and reject traversal, links and unexpected members. Record image decode checks and raw annotation inventory. Keep a reversible exclusion manifest with reasons and reviewer decisions.
+
+Group exact duplicates, reviewed near-duplicate candidates and augmentations by source family before splitting. Keep families intact and record counts by split and class. Apply new augmentation to training data only. Review annotation conflicts and track dataset, manifest and split versions. The staged training manifest records `classes` as an alphabetical class-to-index mapping, `exclusions` with `source_file` and `reason`, and `files` with `path`, `source_file`, `class_name`, `partition`, `sha256`, `candidate_family_id` and optional augmentation parent. Keep the independent test partition outside the directory passed to training.
+
+Report accuracy, precision, recall, per-class F1, macro-F1, weighted F1, support and a confusion matrix with class order. When reporting top-5, explain its interpretation with fewer than five classes. Define perturbation types, intensities and random seeds before testing robustness. Report device, batch size, precision, warm-up, timing protocol, model size and compute footprint for latency and efficiency comparisons. Publish CSV, JSON, Markdown and plots from measured runs.
+
+Validation accuracy measures performance on the selected validation distribution. Independent field performance requires a separate evaluation across locations, lighting, devices, cultivars and conditions relevant to the intended use. Document sampling bias, label uncertainty, confidence intervals and leakage controls.
