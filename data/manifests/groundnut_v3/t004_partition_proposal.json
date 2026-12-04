@@ -1,0 +1,89 @@
+{
+  "algorithm": "seeded group ordering with greedy target-normalized class and global squared-error allocation",
+  "artifact_sha256": {
+    "t004_exclusion_policy.json": "b8b52343828de82c4a6bfa1725bb673d9e44321ee489258bfc2c6c26d4154a42",
+    "t004_partition_manifest.csv": "962be86b69daa8e5f8357604a132c941f1a22e39df08be216a6360af8fc30a40",
+    "t004_split_integrity.json": "a3f3822b00a9f7d936f830965cc3760da7ead0d72463b4e80e8a9035d7fa23c5",
+    "t004_unresolved_candidates.csv": "dffdd867e2745efe39588c986ba3389bb37aed2e03e4c7d13344e621fd2e2ce7"
+  },
+  "class_to_index": {
+    "early_leaf_spot_1": 0,
+    "early_rust_1": 1,
+    "healthy_leaf_1": 2,
+    "late_leaf_spot_1": 3,
+    "nutrition_deficiency_1": 4,
+    "rust_1": 5
+  },
+  "hypothetical_eligible": 10343,
+  "hypothetical_held": 18,
+  "input_sha256": {
+    "data/archives/Groundnut_Leaf_dataset.zip": "b15a69b3ce431ae239e96d94fd2d68b02f6a4fb95e70c7c419c8860e42b387c3",
+    "data/manifests/groundnut_v3/audit_summary.json": "a379f64eb22180da716868b5bbb305453604bb63022382c59d4693f88c37074d",
+    "data/manifests/groundnut_v3/exact_duplicates.jsonl": "fe7461a92b584691ef35a9e4c21812f9540f4e9150305938581e713586016fe0",
+    "data/manifests/groundnut_v3/images.jsonl": "722c09e9b9a777bd3437fbff732cefe2fc1a8120ddfaa515ed0656ba061d2dee",
+    "data/manifests/groundnut_v3/label_inventory.json": "1da30b756aba96272fb39bb3de3d788a0b8ca8c6b2d1b85ef72f99180667d26b",
+    "data/manifests/groundnut_v3/near_duplicate_candidates.csv": "f3e07592a95f4fbd9991f01275e66d5607aafd8b420c65c9a6b2147fdf78aaa0",
+    "data/manifests/groundnut_v3/proposed_exclusions.jsonl": "cf27a89ee861785d234300144b4abb74abf77af2b0a7da1b5823254f317bbf9a",
+    "data/manifests/groundnut_v3/source_provenance.json": "457e562b1d5eabfe9c6f473ba3244f858d90443e95e0007638fbdd5aeb30f07b",
+    "reports/groundnut/T003_DISPUTED_EXAMPLES.png": "30866b16dd17aa1f8ca7ac2581d17471af9336b7e7f09d3c9abaa42e1b437b16",
+    "reports/groundnut/T003_LABEL_REVIEW.csv": "376ce5d6e945a81ee3def142b8363d8d2dbed4d36e7933a42a5b2e364219a9c6"
+  },
+  "internal_test": "Provisional holdout from the same publisher dataset",
+  "partitions": {
+    "test": {
+      "classes": {
+        "early_leaf_spot_1": 260,
+        "early_rust_1": 221,
+        "healthy_leaf_1": 279,
+        "late_leaf_spot_1": 284,
+        "nutrition_deficiency_1": 248,
+        "rust_1": 259
+      },
+      "groups": 1551,
+      "percentage_point_deviation": -0.004350768635791313,
+      "ratio": 0.14995649231364208,
+      "records": 1551
+    },
+    "train": {
+      "classes": {
+        "early_leaf_spot_1": 1211,
+        "early_rust_1": 1031,
+        "healthy_leaf_1": 1304,
+        "late_leaf_spot_1": 1328,
+        "nutrition_deficiency_1": 1160,
+        "rust_1": 1207
+      },
+      "groups": 7241,
+      "percentage_point_deviation": 0.008701537271593729,
+      "ratio": 0.7000870153727159,
+      "records": 7241
+    },
+    "val": {
+      "classes": {
+        "early_leaf_spot_1": 260,
+        "early_rust_1": 221,
+        "healthy_leaf_1": 279,
+        "late_leaf_spot_1": 284,
+        "nutrition_deficiency_1": 249,
+        "rust_1": 258
+      },
+      "groups": 1551,
+      "percentage_point_deviation": -0.004350768635791313,
+      "ratio": 0.14995649231364208,
+      "records": 1551
+    }
+  },
+  "publisher_split_source_counts": {
+    "test": 2451,
+    "train": 7910
+  },
+  "ratios_target": {
+    "test": 0.15,
+    "train": 0.7,
+    "val": 0.15
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "source_records": 10361,
+  "status": "PROVISIONAL_UNAPPROVED"
+}

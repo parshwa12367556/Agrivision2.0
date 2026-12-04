@@ -1,0 +1,11 @@
+{
+  "comparison_sha256": "df49b0ce5ce6b4162467794aa855a2ca11efe70ef3ffd3fc4ebad606a47de9ad",
+  "overlapping_record_ids": 0,
+  "scenario": "B",
+  "unresolved_candidate_counts": {
+    "CROSS_SPLIT": 12,
+    "HYPOTHETICAL_HOLD_ENDPOINT": 2,
+    "SAME_SPLIT": 1701
+  },
+  "verified_groups_crossing_partitions": 0
+}

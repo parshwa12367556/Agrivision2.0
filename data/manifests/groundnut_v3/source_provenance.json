@@ -1,0 +1,27 @@
+{
+  "annotation_type": "image-level publisher folder labels",
+  "archive": {
+    "checksum_reference": "user-provided historical SHA-256",
+    "filename": "Groundnut_Leaf_dataset.zip",
+    "sha256": "b15a69b3ce431ae239e96d94fd2d68b02f6a4fb95e70c7c419c8860e42b387c3",
+    "size_bytes": 117033315
+  },
+  "artifact_sha256": {
+    "audit_summary.json": "a379f64eb22180da716868b5bbb305453604bb63022382c59d4693f88c37074d",
+    "exact_duplicates.jsonl": "fe7461a92b584691ef35a9e4c21812f9540f4e9150305938581e713586016fe0",
+    "images.jsonl": "722c09e9b9a777bd3437fbff732cefe2fc1a8120ddfaa515ed0656ba061d2dee",
+    "label_inventory.json": "1da30b756aba96272fb39bb3de3d788a0b8ca8c6b2d1b85ef72f99180667d26b",
+    "near_duplicate_candidates.csv": "f3e07592a95f4fbd9991f01275e66d5607aafd8b420c65c9a6b2147fdf78aaa0"
+  },
+  "augmentation_ancestry": "unknown",
+  "citation": "Manvikar, A.; Reddy, P. (2023). Dataset of groundnut plant leaf images for classification and detection. Mendeley Data, V3. DOI: 10.17632/22p2vcbxfk.3",
+  "doi": "10.17632/22p2vcbxfk.3",
+  "license": "CC BY 4.0",
+  "pillow_version": "12.2.0",
+  "publisher": "Mendeley Data",
+  "publisher_tree_preserved": true,
+  "raw_root": "data/raw/groundnut_v3",
+  "research_partition": null,
+  "source_url": "https://data.mendeley.com/datasets/22p2vcbxfk/3",
+  "version": 3
+}

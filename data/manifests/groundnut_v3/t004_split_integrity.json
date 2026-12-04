@@ -1,0 +1,18 @@
+{
+  "cross_split_exact_sha256_groups": 0,
+  "cross_split_verified_groups": 0,
+  "near_pairs_input": 1715,
+  "near_pairs_resolved_by_verified_groups": 0,
+  "overlapping_record_ids": 0,
+  "reviewed_relationships": [],
+  "unresolved_candidate_counts": {
+    "CROSS_SPLIT": 834,
+    "HYPOTHETICAL_HOLD_ENDPOINT": 2,
+    "SAME_SPLIT": 879
+  },
+  "verified_group_counts": {
+    "test": 1551,
+    "train": 7241,
+    "val": 1551
+  }
+}

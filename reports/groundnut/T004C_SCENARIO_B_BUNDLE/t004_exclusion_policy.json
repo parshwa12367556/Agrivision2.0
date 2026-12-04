@@ -1,0 +1,265 @@
+{
+  "approved": false,
+  "records": [
+    {
+      "decision_state": "PENDING_REVIEW",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=1c8cb0fe7e74b44ff76fe674b170146f3d9e266072968ad1f31957c7f34fb954"
+      ],
+      "human_decision": null,
+      "proposed_handling": "hold_redundant_copy_pending_review",
+      "reason": "confirmed_byte_duplicate",
+      "record_id": "groundnut-v3-10adc9efe12939fbc043a8401f1cca7d843d27669df5e2130fd75f4327e3c0da",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/early_rust_1/1.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=f1f562cddcd21c5afea50d466ae1b6890a1bf6bdb4327c7878116888e7194026"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-219cfa7b63663fbe30a75cf6192f84e66196bb3c214fe7ee13424e796e60e3b5",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/nutrition_deficiency_1/IMG_0685.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=13dd56d365e0085411cb2979379cde924895bf75ccef2f3bf5e83a23e0074d14"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-238ae70e7b4aafeedc209b860f38145af44c57a2f52a710954daef7eb452e1f8",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/healthy_leaf_1/IMG_0966.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=55a19de3b55a8cf0abcd53712904cef8a030beb5f16ae17d152bc89251379550"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-26eb78942d800d087e0e720a4a4848f16b3cdc5b638ff5947ff0ae42ca278ba6",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/healthy_leaf_1/IMG_00686.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=1407c7cbd1e4a848e5930321db81bd0e71d144810d32830a73dd1692de0b94ff"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-40f58095a465a19fdd16ee78a16ac8a97e2442ce810920efda1ae2e613d5b185",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/healthy_leaf_1/IMG_0688.jpg"
+    },
+    {
+      "decision_state": "PENDING_REVIEW",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=e84e717522240972e7cdcbe7428664ddaa24a2058b070ddc9814ec332ec1efcc"
+      ],
+      "human_decision": null,
+      "proposed_handling": "hold_redundant_copy_pending_review",
+      "reason": "confirmed_byte_duplicate",
+      "record_id": "groundnut-v3-632aa79cd04332bcef40d9e069ccf8eb2b400bb4243b935df18dd01a738e22fb",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/healthy_leaf_1/91_3.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=55a19de3b55a8cf0abcd53712904cef8a030beb5f16ae17d152bc89251379550"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-73264d0451304553671d062d600078d6d77c8e45e20c007d20e21928445d573c",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/nutrition_deficiency_1/IMG_00686.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=4cdceb7b5e356a3bcbbd38197892a13b305992606c7d5168d842f40b58445745"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-75cd7a8bc425266832ba63ee6d1c825751b0ee57d44daafbd3e929d075d48bb1",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/nutrition_deficiency_1/IMG_0686.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=0f3747e909228284fe91d8ed59a9887233ad8bb15f9f7f889729936016a36099"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-7d7cf70b5cf302239355b6f99d4dfd97d8039448e1a84a77f91c3b044bf3a018",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/healthy_leaf_1/IMG_0965.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=f1f562cddcd21c5afea50d466ae1b6890a1bf6bdb4327c7878116888e7194026"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-93d0d70ddfd0f277f9aee24acf4f7a06844a5cb77f8b6b875e21965b76c03bc5",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/healthy_leaf_1/IMG_0685.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=524d495fa10b660758fc26bdaa962840f93f81b5ca7f78a0e9f7da1ea95dfce9"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-abd162bb399d52a1600cb77ce8ac0bbcf92401625464adbf6c52b1ddf9a97054",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/nutrition_deficiency_1/IMG_0969.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=4cdceb7b5e356a3bcbbd38197892a13b305992606c7d5168d842f40b58445745"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-bda60beb22a6d12bb9d88b9e42aa3213300ad7ee300d08248e3729f06971eee8",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/healthy_leaf_1/IMG_0686.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=524d495fa10b660758fc26bdaa962840f93f81b5ca7f78a0e9f7da1ea95dfce9"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-d400b434147cfe311002ba08a6f945e2655acbead811dea4c7ed075cebde5b09",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/healthy_leaf_1/IMG_0969.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=b7a3f6835f6d44eb4c3bb2624547d7ad5d4720c81ae48747cb677a909348a6b6"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-dba1c6f35620938b1890de6f2708081d39e653760d96dcf539fd9c96b8143849",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/healthy_leaf_1/IMG_0963.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=0f3747e909228284fe91d8ed59a9887233ad8bb15f9f7f889729936016a36099"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-e3a9afa65ecc47f6f834c60007bb163e4b609741d05f0c6aa192020a049224a3",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/nutrition_deficiency_1/IMG_0965.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=13dd56d365e0085411cb2979379cde924895bf75ccef2f3bf5e83a23e0074d14"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-e82014d9c7d575d9c8588634d0642b0ed0eff025fe1f4d641802dd61db5b256e",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/nutrition_deficiency_1/IMG_0966.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=b7a3f6835f6d44eb4c3bb2624547d7ad5d4720c81ae48747cb677a909348a6b6"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-f036215449c4c169cc2d2f18ef9f356c7ca89a4b038b3616a1622407bbb773b3",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/nutrition_deficiency_1/IMG_0963.jpg"
+    },
+    {
+      "decision_state": "UNRESOLVED_CONFLICT",
+      "decision_status": "PROPOSED",
+      "evidence_references": [
+        "exact_duplicates.jsonl#sha256=1407c7cbd1e4a848e5930321db81bd0e71d144810d32830a73dd1692de0b94ff"
+      ],
+      "human_decision": null,
+      "proposed_handling": "quarantine_pending_label_review",
+      "reason": "cross_label_conflict",
+      "record_id": "groundnut-v3-f8811fa32a57d3e6a505a6644760b1f7586afad85bb5421af6d10a3435982f5d",
+      "review_requirement": "Document reviewer approval before applying any action",
+      "scenario_handling": "HOLD_IF_APPROVED",
+      "source_image_path": "Groundnut_Leaf_dataset/train/nutrition_deficiency_1/IMG_0688.jpg"
+    }
+  ],
+  "scenario": "HYPOTHETICAL_HOLD_ALL_T003_PROPOSALS",
+  "schema_version": 1,
+  "states": [
+    "PENDING_REVIEW",
+    "APPROVED_EXCLUSION",
+    "APPROVED_RETENTION",
+    "UNRESOLVED_CONFLICT"
+  ]
+}

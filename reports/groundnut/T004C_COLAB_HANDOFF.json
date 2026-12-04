@@ -1,0 +1,68 @@
+{
+  "archive_and_raw_storage": "Outside ordinary Git history",
+  "class_to_index": {
+    "early_leaf_spot_1": 0,
+    "early_rust_1": 1,
+    "healthy_leaf_1": 2,
+    "late_leaf_spot_1": 3,
+    "nutrition_deficiency_1": 4,
+    "rust_1": 5
+  },
+  "exclusion_policy_sha256": "b8b52343828de82c4a6bfa1725bb673d9e44321ee489258bfc2c6c26d4154a42",
+  "expected_class_counts": {
+    "test": {
+      "early_leaf_spot_1": 260,
+      "early_rust_1": 221,
+      "healthy_leaf_1": 279,
+      "late_leaf_spot_1": 284,
+      "nutrition_deficiency_1": 248,
+      "rust_1": 259
+    },
+    "train": {
+      "early_leaf_spot_1": 1211,
+      "early_rust_1": 1031,
+      "healthy_leaf_1": 1304,
+      "late_leaf_spot_1": 1328,
+      "nutrition_deficiency_1": 1160,
+      "rust_1": 1207
+    },
+    "val": {
+      "early_leaf_spot_1": 260,
+      "early_rust_1": 221,
+      "healthy_leaf_1": 279,
+      "late_leaf_spot_1": 284,
+      "nutrition_deficiency_1": 249,
+      "rust_1": 258
+    }
+  },
+  "file_checksums": {
+    "digest_column": "sha256",
+    "manifest": "t004_partition_manifest.csv",
+    "path_column": "output_path"
+  },
+  "internal_test": "Store and verify test/ separately; same publisher dataset",
+  "manifest_sha256": "b418bb1e165c338721872cbbe8bf7d2ed6dc520a808fba8d9d1aa34fa159351b",
+  "partition_image_bytes": {
+    "test": 17324065,
+    "train": 81141794,
+    "val": 17701139
+  },
+  "partition_records": {
+    "test": 1551,
+    "train": 7241,
+    "val": 1551
+  },
+  "persistent_checkpoint_path": "AgriVision-Backups/checkpoints/<run-id>/<snapshot-id>/",
+  "proposal_sha256": "e4429339ed9f704567a1a2ce20afe02e690298d94fb3045a79f2bc72c514aaa3",
+  "remaining_candidate_pairs": 12,
+  "scenario": "B",
+  "source_archive": {
+    "checksum_reference": "user-provided historical SHA-256",
+    "filename": "Groundnut_Leaf_dataset.zip",
+    "sha256": "b15a69b3ce431ae239e96d94fd2d68b02f6a4fb95e70c7c419c8860e42b387c3",
+    "size_bytes": 117033315
+  },
+  "status": "BLOCKED_PENDING_HUMAN_APPROVAL",
+  "training_root": "train/ and val/ with the six alphabetical class folders",
+  "unknown_augmentation_ancestry": true
+}

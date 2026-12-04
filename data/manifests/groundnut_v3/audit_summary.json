@@ -1,0 +1,32 @@
+{
+  "decode_failures": 0,
+  "decoded_dimensions": {
+    "256x256": 10361
+  },
+  "decoded_formats": {
+    "JPEG": 10361
+  },
+  "exact_duplicate_groups": {
+    "affected_images": 20,
+    "cross_label": 8,
+    "cross_split": 0,
+    "excess_copies": 10,
+    "groups": 10
+  },
+  "images": 10361,
+  "near_duplicate_candidates": {
+    "cross_label": 2,
+    "cross_split": 0,
+    "pairs": 1715
+  },
+  "near_duplicate_method": {
+    "distance_max": 5,
+    "hash": "64-bit grayscale difference hash",
+    "unit": "pairs of distinct byte-SHA-256 groups"
+  },
+  "publisher_split_counts": {
+    "test": 2451,
+    "train": 7910
+  },
+  "uncompressed_image_bytes": 116595373
+}

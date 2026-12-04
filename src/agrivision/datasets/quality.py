@@ -27,3 +27,19 @@ class DatasetQuality(Protocol):
     def validate_annotations(self, source: Path) -> list[str]: ...
     def partition_by_family(self, rows: list[ManifestRow], seed: int) -> list[ManifestRow]: ...
     def write_exclusion_manifest(self, reasons: dict[str, str], destination: Path) -> None: ...
+
+
+@dataclass(frozen=True)
+class SourceImage:
+    """Publisher image metadata before any research partition or lineage decisions."""
+
+    source_file: str
+    class_name: str
+    publisher_split: str
+    sha256: str
+    size_bytes: int
+    width: int | None
+    height: int | None
+    image_format: str | None
+    dhash: str | None
+    decode_error: str | None

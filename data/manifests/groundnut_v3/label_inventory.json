@@ -1,0 +1,26 @@
+{
+  "early_leaf_spot_1": {
+    "test": 409,
+    "train": 1322
+  },
+  "early_rust_1": {
+    "test": 409,
+    "train": 1065
+  },
+  "healthy_leaf_1": {
+    "test": 409,
+    "train": 1462
+  },
+  "late_leaf_spot_1": {
+    "test": 405,
+    "train": 1491
+  },
+  "nutrition_deficiency_1": {
+    "test": 410,
+    "train": 1255
+  },
+  "rust_1": {
+    "test": 409,
+    "train": 1315
+  }
+}

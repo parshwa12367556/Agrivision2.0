@@ -1,0 +1,83 @@
+{
+  "after": {
+    "CROSS_SPLIT": 12,
+    "HYPOTHETICAL_HOLD_ENDPOINT": 2,
+    "SAME_SPLIT": 1701
+  },
+  "after_high_risk": 0,
+  "before": {
+    "CROSS_SPLIT": 834,
+    "HYPOTHETICAL_HOLD_ENDPOINT": 2,
+    "SAME_SPLIT": 879
+  },
+  "before_high_risk": 131,
+  "before_priorities": {
+    "2": 131,
+    "3": 703
+  },
+  "classes_source": {
+    "early_leaf_spot_1": 1731,
+    "early_rust_1": 1474,
+    "healthy_leaf_1": 1871,
+    "late_leaf_spot_1": 1896,
+    "nutrition_deficiency_1": 1665,
+    "rust_1": 1724
+  },
+  "confirmed_new_relationships": 0,
+  "excluded": {
+    "early_rust_1": 1,
+    "healthy_leaf_1": 9,
+    "nutrition_deficiency_1": 8
+  },
+  "group_count": 10343,
+  "holds": {
+    "HOLD_REDUNDANT_COPY_PENDING_APPROVAL": 2,
+    "QUARANTINE_ENTIRE_GROUP_PENDING_AUTHORITATIVE_CORRECTION": 16
+  },
+  "human_review": "PENDING",
+  "input_sha256": {
+    "t004_exclusion_policy.json": "b8b52343828de82c4a6bfa1725bb673d9e44321ee489258bfc2c6c26d4154a42",
+    "t004_partition_manifest.csv": "962be86b69daa8e5f8357604a132c941f1a22e39df08be216a6360af8fc30a40",
+    "t004_partition_proposal.json": "80bc194b8e5628841c5401898e2870c1806151b7bed37c6a2e14a60e757f5162",
+    "t004_split_integrity.json": "a3f3822b00a9f7d936f830965cc3760da7ead0d72463b4e80e8a9035d7fa23c5",
+    "t004_unresolved_candidates.csv": "dffdd867e2745efe39588c986ba3389bb37aed2e03e4c7d13344e621fd2e2ce7"
+  },
+  "partition_approval": "PENDING",
+  "partitions": {
+    "test": {
+      "early_leaf_spot_1": 260,
+      "early_rust_1": 221,
+      "healthy_leaf_1": 279,
+      "late_leaf_spot_1": 284,
+      "nutrition_deficiency_1": 248,
+      "rust_1": 259
+    },
+    "train": {
+      "early_leaf_spot_1": 1211,
+      "early_rust_1": 1031,
+      "healthy_leaf_1": 1304,
+      "late_leaf_spot_1": 1328,
+      "nutrition_deficiency_1": 1160,
+      "rust_1": 1207
+    },
+    "val": {
+      "early_leaf_spot_1": 260,
+      "early_rust_1": 221,
+      "healthy_leaf_1": 279,
+      "late_leaf_spot_1": 284,
+      "nutrition_deficiency_1": 249,
+      "rust_1": 258
+    }
+  },
+  "seed": 42,
+  "sheet_pairs": 24,
+  "sheets": [
+    "T004B_CONTACT_01.png",
+    "T004B_CONTACT_02.png",
+    "T004B_CONTACT_03.png",
+    "T004B_CONTACT_04.png"
+  ],
+  "source_records": 10361,
+  "swaps": 444,
+  "unresolved_pairs": 1715
+}

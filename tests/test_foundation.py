@@ -33,9 +33,9 @@ def test_registry_schema_and_ids():
     entries = load_registry(ROOT / "configs/datasets/registry.json")
     assert tuple(entry["crop_id"] for entry in entries) == CROP_IDS
     assert len(entries) == 7
-    assert all(entry["acquisition_status"] == "NOT_ACQUIRED" for entry in entries)
+    assert all(entry["acquisition_status"] == "NOT_ACQUIRED" for entry in entries[1:])
     assert entries[0]["historical_archive_sha256"]
-    assert entries[0]["archive_sha256"] is None
+    assert entries[0]["archive_sha256"] == entries[0]["historical_archive_sha256"]
 
 
 def test_config_parsing_and_validation(tmp_path):
