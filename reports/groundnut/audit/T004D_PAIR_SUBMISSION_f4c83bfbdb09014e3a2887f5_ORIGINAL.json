@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scenario_manifest_sha256": "b418bb1e165c338721872cbbe8bf7d2ed6dc520a808fba8d9d1aa34fa159351b",
+  "decisions": [
+    {
+      "pair_id": "groundnut-b-pair-ec79b351ef67953d05f5e7b0dec74f1964b0a2682cde3f1f7759e5403df553ad",
+      "record_a": "groundnut-v3-bbbe37a28ac6340afe18c940c51016049d8510a321f8a5b0e9edc1ed7ac4b884",
+      "record_b": "groundnut-v3-63ee39683d0945b25ae94a04924a7c7528e862a7b2238e7c0193a83aadec6e6f",
+      "decision": "UNRESOLVED",
+      "evidence": "SYNTHETIC TEST ONLY: confirms browser save/export plumbing; not a human decision or evidence.",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:20:04.593Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-4fb1d6a3af9940f255f0b0e158dacbb05e8e8156b41e16382e2e48b98e065f88",
+      "record_a": "groundnut-v3-13ba6e9f86e0f2dc3c08d5fed711e1cfb5db9ca91e927693515a2d5b6b87745e",
+      "record_b": "groundnut-v3-77bbec7e271d223181d3bfca69a9be4b63bc667377f05cb4589f5724d96cb434",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:20:26.973Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-18b12cf16533e3738155e8fbd2c1ee5fd24919b09aeb81313b2e655835d0d5b5",
+      "record_a": "groundnut-v3-1c0982fd9abb2c88546870bba2089e149bf95dcb412e7a0a32d596ee511b2dbd",
+      "record_b": "groundnut-v3-6952dd886723859bde84fa4d14cd6fd91d7c30e67062162e5cdba7ce8321148a",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it i better",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:20:47.768Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-59cde4b7a953775d33d7c2eb89d89f166402de72f0497460cdef424e6762a0fa",
+      "record_a": "groundnut-v3-1d48a812ba3a41b1880c8c9b212045559ea413297088af469a1dba5ac6f93871",
+      "record_b": "groundnut-v3-1d24562793e88259cd8745c3674bf02892851ec2795b4f2af3b945ce4705d751",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:21:13.311Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-9d1fd8bed423299932e1846dc5ac25989716c2df3aa42def3cc8bfbe3299f566",
+      "record_a": "groundnut-v3-315e0f89bc46495830747be94b29bd30ecbe7f119b1460487cbddda3980b0593",
+      "record_b": "groundnut-v3-098f00f1b3317b74b4d7fec2beedd25a674bd80d4dd09f5031ff02a664a92c3b",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:21:28.263Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-d36f6cae0379177d962517b7c56fce12df4438c9e8717e8c7c867a04c26c1cca",
+      "record_a": "groundnut-v3-318dea7fed5c33fd13ac25cccf826c0134b13220aaa3afbe9d60a5b245b27443",
+      "record_b": "groundnut-v3-ddb958d88b755b6636aa5290d4c476c9e63a06bbcafc7ae4541b0f6e786d088b",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:21:39.695Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-fe1fa82e0f4719525bfa091259cc5c7cc53a4295bf60a8ecfe97fd3aabdd1a45",
+      "record_a": "groundnut-v3-606067216c8a073b1d487e59ba624ea26e37f835e35d79a28a1f273ede49c067",
+      "record_b": "groundnut-v3-6b1a90414374aed9917bb520af5c218fd39c2e75b8da77927caa823496847c10",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:21:52.047Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-de30562e1d9c21dc4ba80ab014a6f07d214e41b936d2063737b601414dff8b58",
+      "record_a": "groundnut-v3-76f52cedef862a0dae4a8b8e92d99a73f6e8d5c2d67372fe2ba14f2ebb608c0c",
+      "record_b": "groundnut-v3-4c9d41a665706cbb3a76674406f229941aadadf2a91a9f153dab472653d1eb3e",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:22:11.686Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-3b61a8a072b7d580153324fd498e7137abff91cae5f2985b00d657833c879603",
+      "record_a": "groundnut-v3-7d0f6e4473dfcab680ce2cdae8cea5d296d31dec9d3f248b9633d98769118afe",
+      "record_b": "groundnut-v3-7d5aaa4fd3136c971cce6e5858a55ff69ae0e34a7ebcc7a349a48eac8a58dbf6",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:22:23.902Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-2c3554b565dd58bfb0e77c298c2054132ab5923423fc2ae1c86e48c176ec1278",
+      "record_a": "groundnut-v3-90cfe1ddc1efa00e0bfee04568279722fbfdadbab91f8cdcd30041170180447e",
+      "record_b": "groundnut-v3-57385b3f9fb730ec0b4ecf7f24371f3f9063480ecd78754c6b29138f75503c6d",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:22:35.077Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-c0ff780c41eccbcf55e025ada526c47396cefb7eb7f1bd7d6f0c451228292439",
+      "record_a": "groundnut-v3-a70a310ac51170ada7f72a179335e939bf2ca50d0f6de4c0236354d59034d44d",
+      "record_b": "groundnut-v3-3886d91c25646be7a6480478fbcfc075d92582b3e5a05c6f889e347d9bf24e8f",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:22:46.514Z"
+    },
+    {
+      "pair_id": "groundnut-b-pair-6c25a9ebd20882ddb6e3fdf64843ca3e21ad8029e8108343cf1f86d225d5216a",
+      "record_a": "groundnut-v3-d055a7e6df6f1eb35b3237a9ed752d74c4e05d878028f65bcf777a862ea2a8be",
+      "record_b": "groundnut-v3-4685c7510f50234c5c87a5f134764838055d033665b21fc68ea3e25305a74881",
+      "decision": "CONFIRMED_EQUIVALENT",
+      "evidence": "it is ok",
+      "notes": "",
+      "reviewer": "",
+      "saved_at_utc": "2026-12-05T08:22:56.768Z"
+    }
+  ]
+}

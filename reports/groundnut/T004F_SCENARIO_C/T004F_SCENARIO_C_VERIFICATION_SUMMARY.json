@@ -1,0 +1,259 @@
+{
+  "algorithm": "Connected components over exact SHA-256 groups and the 12 unresolved precautionary pair links; deterministic same-class singleton balancing; local search minimizing crossings over all 1,715 candidates.",
+  "artifact_sha256": {
+    "T004F_SCENARIO_C_EXACT_DUPLICATE_AUDIT.csv": "b6ea498767f44f884fc8d5bebcb5644c21a7871ab818ea80cd522caa1b9a512d",
+    "T004F_SCENARIO_C_MANIFEST.csv": "180681b3011e23be5d7f491cf82e22d24439c98eeeeade5c08047d16454ce420",
+    "T004F_SCENARIO_C_NEAR_DUPLICATE_AUDIT.csv": "d990a61a8460801b429c61a4cd919970817c4fbe974eb16df6786b18f558fe67"
+  },
+  "class_to_index": {
+    "early_leaf_spot_1": 0,
+    "early_rust_1": 1,
+    "healthy_leaf_1": 2,
+    "late_leaf_spot_1": 3,
+    "nutrition_deficiency_1": 4,
+    "rust_1": 5
+  },
+  "eligible_records": 10343,
+  "exact_duplicates": {
+    "groups": 10,
+    "records": 20,
+    "scenario_b_cross_partition_groups": 0,
+    "scenario_c_cross_partition_groups": 0
+  },
+  "held_class_counts": {
+    "early_leaf_spot_1": 0,
+    "early_rust_1": 1,
+    "healthy_leaf_1": 9,
+    "late_leaf_spot_1": 0,
+    "nutrition_deficiency_1": 8,
+    "rust_1": 0
+  },
+  "held_records": 18,
+  "inputs": {
+    "data/archives/Groundnut_Leaf_dataset.zip": "b15a69b3ce431ae239e96d94fd2d68b02f6a4fb95e70c7c419c8860e42b387c3",
+    "data/manifests/groundnut_v3/exact_duplicates.jsonl": "fe7461a92b584691ef35a9e4c21812f9540f4e9150305938581e713586016fe0",
+    "data/manifests/groundnut_v3/images.jsonl": "722c09e9b9a777bd3437fbff732cefe2fc1a8120ddfaa515ed0656ba061d2dee",
+    "data/manifests/groundnut_v3/near_duplicate_candidates.csv": "f3e07592a95f4fbd9991f01275e66d5607aafd8b420c65c9a6b2147fdf78aaa0",
+    "data/manifests/groundnut_v3/source_provenance.json": "457e562b1d5eabfe9c6f473ba3244f858d90443e95e0007638fbdd5aeb30f07b",
+    "reports/groundnut/T004B_SCENARIO_B_MANIFEST.csv": "b418bb1e165c338721872cbbe8bf7d2ed6dc520a808fba8d9d1aa34fa159351b",
+    "reports/groundnut/T004D_APPROVED_HOLDS.json": "de83aa657ea9298f005bea9a2e3be6fb3c8aec3a9bf8c8474e70fa56ce66c1e7",
+    "reports/groundnut/T004D_PAIR_DECISIONS.csv": "bbd42f228b2fb41d65471979b2e126d243fb77f238da3b5acbcbb90848bd9a89",
+    "scenario_b_manifest_sha256": "b418bb1e165c338721872cbbe8bf7d2ed6dc520a808fba8d9d1aa34fa159351b"
+  },
+  "integrity": {
+    "all_10361_raw_image_checksums_verified": true,
+    "all_1715_candidate_relationships_audited": true,
+    "all_18_holds_preserved": true,
+    "cross_partition_connected_components": 0,
+    "cross_partition_exact_sha256_groups": 0,
+    "overlapping_record_ids": 0
+  },
+  "manifest_sha256": "180681b3011e23be5d7f491cf82e22d24439c98eeeeade5c08047d16454ce420",
+  "materialization": "NOT_AUTHORIZED_NOT_PERFORMED",
+  "moved_record_transitions": {
+    "test->train": 8,
+    "test->val": 2,
+    "train->test": 8,
+    "train->val": 2,
+    "val->test": 2,
+    "val->train": 2
+  },
+  "moved_records": 24,
+  "moved_records_by_class": {
+    "early_leaf_spot_1": 6,
+    "early_rust_1": 2,
+    "healthy_leaf_1": 2,
+    "late_leaf_spot_1": 4,
+    "nutrition_deficiency_1": 6,
+    "rust_1": 4
+  },
+  "near_candidates": {
+    "held_endpoint_pairs": 2,
+    "scenario_b_cross_partition": 12,
+    "scenario_b_same_partition": 1701,
+    "scenario_c_cross_partition": 13,
+    "scenario_c_same_partition": 1700,
+    "total": 1715
+  },
+  "optimization": {
+    "balancing_records_moved": 12,
+    "pair_groups_assigned_together": 12,
+    "scenario_b_crossings": 12,
+    "scenario_c_crossings": 13
+  },
+  "partition_assignment_counts": {
+    "test": {
+      "early_leaf_spot_1": 260,
+      "early_rust_1": 221,
+      "healthy_leaf_1": 279,
+      "late_leaf_spot_1": 284,
+      "nutrition_deficiency_1": 248,
+      "rust_1": 259
+    },
+    "train": {
+      "early_leaf_spot_1": 1211,
+      "early_rust_1": 1031,
+      "healthy_leaf_1": 1304,
+      "late_leaf_spot_1": 1328,
+      "nutrition_deficiency_1": 1160,
+      "rust_1": 1207
+    },
+    "val": {
+      "early_leaf_spot_1": 260,
+      "early_rust_1": 221,
+      "healthy_leaf_1": 279,
+      "late_leaf_spot_1": 284,
+      "nutrition_deficiency_1": 249,
+      "rust_1": 258
+    }
+  },
+  "precautionary_pairs": {
+    "count": 12,
+    "decision": "UNRESOLVED",
+    "scenario_b_cross_partition": 12,
+    "scenario_c_cross_partition": 0,
+    "scenario_c_same_partition": 12
+  },
+  "scenario": "C",
+  "scenario_b": {
+    "eligible_records": 10343,
+    "held_class_counts": {
+      "early_leaf_spot_1": 0,
+      "early_rust_1": 1,
+      "healthy_leaf_1": 9,
+      "late_leaf_spot_1": 0,
+      "nutrition_deficiency_1": 8,
+      "rust_1": 0
+    },
+    "held_records": 18,
+    "partitions": {
+      "test": {
+        "classes": {
+          "early_leaf_spot_1": 260,
+          "early_rust_1": 221,
+          "healthy_leaf_1": 279,
+          "late_leaf_spot_1": 284,
+          "nutrition_deficiency_1": 248,
+          "rust_1": 259
+        },
+        "percentage_point_deviation": -0.004350768635791313,
+        "ratio": 0.14995649231364208,
+        "records": 1551,
+        "target_ratio": 0.15
+      },
+      "train": {
+        "classes": {
+          "early_leaf_spot_1": 1211,
+          "early_rust_1": 1031,
+          "healthy_leaf_1": 1304,
+          "late_leaf_spot_1": 1328,
+          "nutrition_deficiency_1": 1160,
+          "rust_1": 1207
+        },
+        "percentage_point_deviation": 0.008701537271593729,
+        "ratio": 0.7000870153727159,
+        "records": 7241,
+        "target_ratio": 0.7
+      },
+      "val": {
+        "classes": {
+          "early_leaf_spot_1": 260,
+          "early_rust_1": 221,
+          "healthy_leaf_1": 279,
+          "late_leaf_spot_1": 284,
+          "nutrition_deficiency_1": 249,
+          "rust_1": 258
+        },
+        "percentage_point_deviation": -0.004350768635791313,
+        "ratio": 0.14995649231364208,
+        "records": 1551,
+        "target_ratio": 0.15
+      }
+    },
+    "source_class_counts": {
+      "early_leaf_spot_1": 1731,
+      "early_rust_1": 1474,
+      "healthy_leaf_1": 1871,
+      "late_leaf_spot_1": 1896,
+      "nutrition_deficiency_1": 1665,
+      "rust_1": 1724
+    },
+    "source_records": 10361
+  },
+  "scenario_c": {
+    "eligible_records": 10343,
+    "held_class_counts": {
+      "early_leaf_spot_1": 0,
+      "early_rust_1": 1,
+      "healthy_leaf_1": 9,
+      "late_leaf_spot_1": 0,
+      "nutrition_deficiency_1": 8,
+      "rust_1": 0
+    },
+    "held_records": 18,
+    "partitions": {
+      "test": {
+        "classes": {
+          "early_leaf_spot_1": 260,
+          "early_rust_1": 221,
+          "healthy_leaf_1": 279,
+          "late_leaf_spot_1": 284,
+          "nutrition_deficiency_1": 248,
+          "rust_1": 259
+        },
+        "percentage_point_deviation": -0.004350768635791313,
+        "ratio": 0.14995649231364208,
+        "records": 1551,
+        "target_ratio": 0.15
+      },
+      "train": {
+        "classes": {
+          "early_leaf_spot_1": 1211,
+          "early_rust_1": 1031,
+          "healthy_leaf_1": 1304,
+          "late_leaf_spot_1": 1328,
+          "nutrition_deficiency_1": 1160,
+          "rust_1": 1207
+        },
+        "percentage_point_deviation": 0.008701537271593729,
+        "ratio": 0.7000870153727159,
+        "records": 7241,
+        "target_ratio": 0.7
+      },
+      "val": {
+        "classes": {
+          "early_leaf_spot_1": 260,
+          "early_rust_1": 221,
+          "healthy_leaf_1": 279,
+          "late_leaf_spot_1": 284,
+          "nutrition_deficiency_1": 249,
+          "rust_1": 258
+        },
+        "percentage_point_deviation": -0.004350768635791313,
+        "ratio": 0.14995649231364208,
+        "records": 1551,
+        "target_ratio": 0.15
+      }
+    },
+    "source_class_counts": {
+      "early_leaf_spot_1": 1731,
+      "early_rust_1": 1474,
+      "healthy_leaf_1": 1871,
+      "late_leaf_spot_1": 1896,
+      "nutrition_deficiency_1": 1665,
+      "rust_1": 1724
+    },
+    "source_records": 10361
+  },
+  "source_class_counts": {
+    "early_leaf_spot_1": 1731,
+    "early_rust_1": 1474,
+    "healthy_leaf_1": 1871,
+    "late_leaf_spot_1": 1896,
+    "nutrition_deficiency_1": 1665,
+    "rust_1": 1724
+  },
+  "source_records": 10361,
+  "status": "PROPOSAL_ONLY_NOT_APPROVED",
+  "training": "NOT_AUTHORIZED_NOT_STARTED"
+}

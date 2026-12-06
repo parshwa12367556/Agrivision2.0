@@ -125,3 +125,52 @@ def test_scoped_holds_cannot_be_mistaken_for_materialization_approval(tmp_path):
     policy["records"][0]["reason"] = "altered"
     with pytest.raises(ValueError, match="evidence"):
         hold_record(holds, policy)
+
+
+def test_review_export_path_errors_and_content(tmp_path):
+    from agrivision.datasets.groundnut_decisions import read_submission
+
+    with pytest.raises(ValueError, match="Replace the placeholder"):
+        read_submission(tmp_path / "PATH_TO_EXPORTED_JSON")
+    with pytest.raises(ValueError, match="Show in folder"):
+        read_submission(tmp_path / "missing.json")
+    path = tmp_path / "synthetic.json"
+    path.write_text("{invalid")
+    with pytest.raises(ValueError, match="Cannot read review export"):
+        read_submission(path)
+    rows = baseline_decisions(sample_pairs())
+    rows[0].update(evidence="Synthetic evidence", notes="  line one\nline two  ",
+                   reviewer="Synthetic reviewer", saved_at_utc="2026-12-04T01:02:03.456Z")
+    value = payload(rows)
+    raw = json.dumps(value).encode()
+    path.write_bytes(raw)
+    assert read_submission(path) == value
+    assert validate_export(read_submission(path), sample_pairs())["missing_review"] == 11
+    assert path.read_bytes() == raw
+
+
+def test_viewer_exposes_backup_and_status_controls():
+    text = render_html(sample_pairs())
+    for identifier in ("review-counts", "readiness", "export-filename", "draft", "restore", "verify-download"):
+        assert f'id="{identifier}"' in text
+    assert "beforeunload" in text
+    assert "sessionStorage" not in text and "localStorage" not in text
+
+
+def test_manual_backup_uses_explicit_click_and_the_same_payload():
+    page = render_html(sample_pairs())
+    assert 'id="copy-json"' in page and 'id="manual-json" readonly' in page
+    assert "querySelector('#copy-json').addEventListener('click'" in page
+    assert "navigator.clipboard.writeText(text)" in page
+    assert "new Blob([submissionText()]" in page
+    assert "Press Ctrl+C to copy the selected JSON" in page
+
+
+def test_saved_decisions_can_be_edited_or_cancelled_without_implicit_replacement():
+    page = render_html(sample_pairs())
+    assert 'class="edit-decision" type="button" hidden' in page
+    assert page.index("Save decision</button></fieldset>") < page.index('class="edit-decision"')
+    assert "const editing = new Set();" in page
+    assert "if (saved.has(card.dataset.pair) && !editing.has(card.dataset.pair)) return;" in page
+    assert "Edits cancelled. The previously saved decision is unchanged." in page
+    assert "The previous value remains until you confirm Save decision." in page

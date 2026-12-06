@@ -119,6 +119,19 @@ def test_notebook_schema_and_sections():
     notebook = nbformat.read(ROOT / "notebooks/colab/agrivision_training.ipynb", as_version=4)
     nbformat.validate(notebook)
     assert [cell.source[3] for cell in notebook.cells if cell.cell_type == "markdown"] == list("ABCDEFGHIJK")
+    sources = "\n".join(cell.source for cell in notebook.cells)
+    assert "TRAINING_ENABLED = False" in sources
+    assert "validate_training_readiness" in sources
+    assert "t004_partition_manifest.csv" in sources
+    assert "data=str(TRAIN_VAL_ROOT)" in sources
+    assert "def install_colab_dependencies(" in sources
+    assert "install_colab_dependencies(reviewed_resolution=True)" in sources
+    assert "resolve_colab_dependencies()" in sources
+    assert "run_nontraining_smoke_tests()" in sources
+    assert 'torch.ones((2, 2), device="cuda")' in sources
+    assert "require_approval(SCENARIO_B_BUNDLE, None, False)" in sources
+    assert "mount_drive()" in sources
+    assert "torchvision=={torchvision.__version__}" in sources
     for cell in notebook.cells:
         if cell.cell_type == "code":
             compile(cell.source, cell.id, "exec")

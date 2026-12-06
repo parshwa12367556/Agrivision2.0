@@ -1,0 +1,5 @@
+data/manifests/groundnut_v3/** -text
+reports/groundnut/**/*.csv -text
+reports/groundnut/**/*.json -text
+reports/groundnut/**/*.jsonl -text
+reports/groundnut/**/*.html -text

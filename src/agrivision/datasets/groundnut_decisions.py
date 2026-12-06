@@ -80,7 +80,7 @@ def validate_export(payload, pairs):
             raise ValueError("Invalid decision record fields")
         identifier = row["pair_id"]
         if identifier not in expected or identifier in seen:
-            raise ValueError("Unknown or duplicate pair ID")
+            raise ValueError(f"Unknown or duplicate pair ID: {identifier!r}. Export again from the Scenario B viewer.")
         pair = expected[identifier]
         if (row["record_a"], row["record_b"]) != (pair["record_a"], pair["record_b"]):
             raise ValueError("Unknown or substituted pair record IDs")
@@ -104,7 +104,7 @@ def validate_export(payload, pairs):
         )
         seen.add(identifier)
     if seen != expected.keys():
-        raise ValueError("The export must include every expected pair ID exactly once")
+        raise ValueError(f"The export must include every expected pair ID exactly once ({len(seen)} of {len(expected)} present). Restore the draft in the viewer and export again.")
     return {
         "total_candidate_pairs": len(expected), "confirmed_equivalent": counts["CONFIRMED_EQUIVALENT"],
         "confirmed_distinct": counts["CONFIRMED_DISTINCT"], "unresolved": counts["UNRESOLVED"],
@@ -182,23 +182,52 @@ def hold_record(holds, policy):
     }
 
 
-SCRIPT = """
+SCRIPT = r"""
 'use strict';
 const allowed = new Set(['UNRESOLVED', 'CONFIRMED_EQUIVALENT', 'CONFIRMED_DISTINCT']);
+const fields = ['pair_id', 'record_a', 'record_b', 'decision', 'evidence', 'notes', 'reviewer', 'saved_at_utc'];
 const cards = Array.from(document.querySelectorAll('article[data-pair]'));
+const byId = new Map(cards.map(card => [card.dataset.pair, card]));
 const saved = new Map();
 const notice = document.querySelector('#notice');
+const filename = document.querySelector('#export-filename');
+const verifyDownload = document.querySelector('#verify-download');
+const exportButton = document.querySelector('#export');
+const draftButton = document.querySelector('#draft');
+let dirty = false;
+const dirtyDrafts = new Set();
+const editing = new Set();
+let lastRequested = null;
 
-function validate(records) {
-  if (records.length !== 12 || cards.length !== 12) throw Error('Expected 12 records.');
-  const byId = new Map(cards.map(card => [card.dataset.pair, card]));
+function updateStatus() {
+  const counts = {UNRESOLVED: cards.length - saved.size, CONFIRMED_EQUIVALENT: 0, CONFIRMED_DISTINCT: 0};
+  for (const row of saved.values()) counts[row.decision]++;
+  document.querySelector('#review-counts').textContent =
+    saved.size + ' saved | ' + (cards.length - saved.size) + ' unsaved | ' +
+    counts.UNRESOLVED + ' unresolved (including unsaved) | ' +
+    counts.CONFIRMED_EQUIVALENT + ' equivalent | ' + counts.CONFIRMED_DISTINCT + ' distinct';
+  document.querySelector('#readiness').textContent = saved.size
+    ? 'Export ready (' + (saved.size === cards.length ? 'complete' : 'partial') + ').'
+    : 'Export blocked until at least one decision is saved.';
+  exportButton.setAttribute('aria-disabled', String(!saved.size));
+  draftButton.setAttribute('aria-disabled', String(!saved.size));
+}
+
+function validate(payload) {
+  if (!payload || payload.schema_version !== 1 ||
+      payload.scenario_manifest_sha256 !== document.body.dataset.manifest ||
+      !Array.isArray(payload.decisions) || payload.decisions.length !== 12 || byId.size !== 12) {
+    throw Error('Expected a Scenario B submission with exactly twelve decisions.');
+  }
   const seen = new Set();
-  for (const row of records) {
+  for (const row of payload.decisions) {
+    if (!row || Object.keys(row).length !== fields.length || !fields.every(key => typeof row[key] === 'string')) {
+      throw Error('Invalid decision record fields.');
+    }
     const card = byId.get(row.pair_id);
     if (!card || seen.has(row.pair_id) || row.record_a !== card.dataset.a ||
-        row.record_b !== card.dataset.b || !allowed.has(row.decision) ||
-        !['evidence', 'notes', 'reviewer', 'saved_at_utc'].every(key => typeof row[key] === 'string')) {
-      throw Error('Invalid or duplicate pair record.');
+        row.record_b !== card.dataset.b || !allowed.has(row.decision)) {
+      throw Error('Unknown, substituted or duplicate pair record.');
     }
     if (row.saved_at_utc) {
       const date = new Date(row.saved_at_utc);
@@ -209,6 +238,47 @@ function validate(records) {
     }
     seen.add(row.pair_id);
   }
+  return payload;
+}
+
+function recordFor(card) {
+  return saved.get(card.dataset.pair) || {
+    pair_id: card.dataset.pair, record_a: card.dataset.a, record_b: card.dataset.b,
+    decision: 'UNRESOLVED', evidence: '', notes: '', reviewer: '', saved_at_utc: ''
+  };
+}
+
+function showSaved(card, row, message) {
+  const form = card.querySelector('form');
+  for (const field of ['decision', 'evidence', 'notes', 'reviewer']) form.elements[field].value = row[field];
+  form.querySelector('fieldset').disabled = true;
+  const editButton = form.querySelector('button.edit-decision');
+  editButton.hidden = false;
+  editButton.textContent = 'Edit saved decision';
+  form.querySelector('output').textContent = message;
+}
+
+function warnBeforeLeaving(event) {
+  event.preventDefault();
+  event.returnValue = '';
+}
+
+function syncWarning() {
+  if (dirty || dirtyDrafts.size) {
+    window.addEventListener('beforeunload', warnBeforeLeaving);
+  } else {
+    window.removeEventListener('beforeunload', warnBeforeLeaving);
+  }
+}
+
+function changed() {
+  dirty = true;
+  syncWarning();
+  lastRequested = null;
+  document.querySelector('#manual-backup').hidden = true;
+  document.querySelector('#manual-json').value = '';
+  verifyDownload.disabled = true;
+  updateStatus();
 }
 
 for (const card of cards) {
@@ -219,9 +289,37 @@ for (const card of cards) {
       image.setAttribute('aria-pressed', String(image.classList.contains('enlarged')));
     });
   }
+  function checkDraft() {
+    const data = new FormData(form);
+    if (data.get('decision') !== 'UNRESOLVED' || ['evidence', 'notes', 'reviewer'].some(key => data.get(key))) {
+      dirtyDrafts.add(card.dataset.pair);
+    } else {
+      dirtyDrafts.delete(card.dataset.pair);
+    }
+    syncWarning();
+  }
+  form.addEventListener('input', checkDraft);
+  form.addEventListener('change', checkDraft);
+  form.querySelector('button.edit-decision').addEventListener('click', () => {
+    const row = saved.get(card.dataset.pair);
+    if (!row) return;
+    const editButton = form.querySelector('button.edit-decision');
+    if (editing.has(card.dataset.pair)) {
+      editing.delete(card.dataset.pair);
+      dirtyDrafts.delete(card.dataset.pair);
+      showSaved(card, row, 'Edits cancelled. The previously saved decision is unchanged.');
+      syncWarning();
+      return;
+    }
+    editing.add(card.dataset.pair);
+    form.querySelector('fieldset').disabled = false;
+    editButton.textContent = 'Cancel edits';
+    form.querySelector('output').textContent =
+      'Editing a saved decision. The previous value remains until you confirm Save decision.';
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (saved.has(card.dataset.pair)) return;
+    if (saved.has(card.dataset.pair) && !editing.has(card.dataset.pair)) return;
     const data = new FormData(form);
     const decision = data.get('decision');
     const evidence = data.get('evidence');
@@ -230,36 +328,122 @@ for (const card of cards) {
       return;
     }
     if (!window.confirm('Save this decision for pair ' + card.dataset.number + '?')) return;
-    const row = {pair_id: card.dataset.pair, record_a: card.dataset.a, record_b: card.dataset.b,
-                 decision, evidence, notes: data.get('notes'), reviewer: data.get('reviewer'),
+    const row = {...recordFor(card), decision, evidence, notes: data.get('notes'), reviewer: data.get('reviewer'),
                  saved_at_utc: new Date().toISOString()};
     saved.set(row.pair_id, row);
-    form.querySelector('fieldset').disabled = true;
-    form.querySelector('output').textContent = 'Saved for this session. Export to keep this decision.';
-    notice.textContent = saved.size + ' of 12 decisions saved in this session.';
+    editing.delete(card.dataset.pair);
+    dirtyDrafts.delete(row.pair_id);
+    showSaved(card, row, 'Saved in this tab. Download a backup or export before leaving.');
+    changed();
+    notice.textContent = 'Decision saved in this tab.';
   });
 }
-document.querySelector('#export').addEventListener('click', () => {
+
+function submissionText() {
+  return JSON.stringify(validate({
+    schema_version: 1, scenario_manifest_sha256: document.body.dataset.manifest,
+    decisions: cards.map(recordFor)
+  }), null, 2) + '\n';
+}
+
+function uniqueFilename(kind) {
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(12)),
+                           value => value.toString(16).padStart(2, '0')).join('');
+  return 'T004D_PAIR_SUBMISSION_' + (kind === 'draft' ? 'DRAFT_' : '') + nonce + '.json';
+}
+
+function download(kind) {
   if (!saved.size) {
     notice.textContent = 'Save at least one decision before exporting.';
     return;
   }
-  const records = cards.map(card => saved.get(card.dataset.pair) || {
-    pair_id: card.dataset.pair, record_a: card.dataset.a, record_b: card.dataset.b,
-    decision: 'UNRESOLVED', evidence: '', notes: '', reviewer: '', saved_at_utc: ''
-  });
-  validate(records);
-  const payload = {schema_version: 1, scenario_manifest_sha256: document.body.dataset.manifest,
-                   decisions: records};
-  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join('');
-  const blob = new Blob([JSON.stringify(payload, null, 2) + '\\n'], {type: 'application/json'});
-  const anchor = document.createElement('a');
-  anchor.href = URL.createObjectURL(blob);
-  anchor.download = 'T004D_PAIR_SUBMISSION_' + nonce + '.json';
-  anchor.click();
-  setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
-  notice.textContent = 'Download requested. Keep the exported JSON for validation.';
+  let url;
+  let anchor;
+  try {
+    const name = uniqueFilename(kind);
+    url = URL.createObjectURL(new Blob([submissionText()], {type: 'application/json'}));
+    anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = name;
+    document.body.append(anchor);
+    anchor.click();
+    lastRequested = name;
+    filename.textContent = name;
+    verifyDownload.disabled = false;
+    notice.textContent = 'Download requested. Check browser Downloads (Ctrl+J) for this exact filename. If blocked or cancelled, keep this tab open and use Copy JSON backup.';
+  } catch (error) {
+    notice.textContent = 'Export failed: ' + error.message + ' Your saved decisions are still in this tab.';
+  } finally {
+    if (anchor) anchor.remove();
+    if (url) setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+}
+
+document.querySelector('#copy-json').addEventListener('click', async () => {
+  if (!saved.size) {
+    notice.textContent = 'Save at least one decision before copying JSON.';
+    return;
+  }
+  try {
+    const text = submissionText();
+    const name = uniqueFilename('draft');
+    const field = document.querySelector('#manual-json');
+    field.value = text;
+    document.querySelector('#manual-backup').hidden = false;
+    filename.textContent = name;
+    lastRequested = name;
+    verifyDownload.disabled = false;
+    field.focus();
+    field.select();
+    try {
+      await navigator.clipboard.writeText(text);
+      notice.textContent = 'JSON copied. Paste it into a text editor and save as UTF-8 using the filename shown below.';
+    } catch {
+      notice.textContent = 'Clipboard unavailable. Press Ctrl+C to copy the selected JSON, then save it as UTF-8 using the filename shown below.';
+    }
+  } catch (error) {
+    notice.textContent = 'Could not prepare JSON: ' + error.message;
+  }
 });
+
+exportButton.addEventListener('click', () => download('review'));
+draftButton.addEventListener('click', () => download('draft'));
+verifyDownload.addEventListener('click', () => {
+  if (!lastRequested || !window.confirm('Have you verified this JSON file exists on disk? ' + lastRequested)) return;
+  dirty = false;
+  syncWarning();
+  verifyDownload.disabled = true;
+  notice.textContent = 'You confirmed the JSON file is present: ' + lastRequested;
+});
+document.querySelector('#restore').addEventListener('change', async event => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 1048576) throw Error('The JSON backup exceeds 1 MiB.');
+    const payload = validate(JSON.parse(await file.text()));
+    const incoming = payload.decisions.filter(row => row.saved_at_utc);
+    if (!incoming.length) throw Error('The backup has no saved decisions.');
+    if (incoming.some(row => dirtyDrafts.has(row.pair_id))) throw Error('The backup overlaps an unfinished form. Save that decision before restoring, or clear its fields.');
+    if (incoming.some(row => saved.has(row.pair_id) &&
+        fields.some(key => saved.get(row.pair_id)[key] !== row[key]))) {
+      throw Error('The backup conflicts with saved decisions in this tab. No records were replaced.');
+    }
+    if (!window.confirm('Restore saved decisions from ' + file.name + '?')) return;
+    for (const row of incoming) {
+      saved.set(row.pair_id, row);
+      showSaved(byId.get(row.pair_id), row, 'Restored from a verified-format JSON backup.');
+    }
+    syncWarning();
+    updateStatus();
+    notice.textContent = 'Restored decisions from ' + file.name + '. Existing saved decisions were preserved.';
+  } catch (error) {
+    notice.textContent = 'Restore failed: ' + error.message;
+  } finally {
+    input.value = '';
+  }
+});
+updateStatus();
 """
 
 
@@ -301,7 +485,9 @@ def render_html(pairs):
             '<label>Supporting evidence or reason for uncertainty <textarea name="evidence" required></textarea></label>'
             '<label>Reviewer notes <textarea name="notes"></textarea></label>'
             '<label>Reviewer name or ID (optional) <input name="reviewer" type="text"></label>'
-            '<button type="submit">Save decision</button></fieldset><output aria-live="polite"></output></form></article>'
+            '<button type="submit">Save decision</button></fieldset> '
+            '<button class="edit-decision" type="button" hidden>Edit saved decision</button>'
+            '<output aria-live="polite"></output></form></article>'
         )
     digest = base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode()
     style = """
@@ -323,9 +509,21 @@ output{display:block;margin-top:.5rem}button:not(.zoom){padding:.45rem .7rem}fie
         f'<body data-manifest="{MANIFEST_SHA}"><header><h1>Groundnut Scenario B pair review</h1>'
         '<p>Open this file in a browser from its original project location. Click either image to zoom.'
         ' Use confirmed decisions only with evidence of shared or independent origin. Appearance, filenames, and dHash alone are insufficient.</p>'
-        '<p>Save each decision explicitly, then export before closing this page. Unsaved rows export as unresolved. Each export uses a new filename.</p>'
-        '<button type="button" id="export">Export review JSON</button>'
-        '<p id="notice" role="status">0 of 12 decisions saved in this session.</p></header>'
+        '<p>Save each decision explicitly. Unsaved rows export as unresolved. Draft backups and review exports use unique filenames.</p>'
+        '<p>To correct a saved review, restore its JSON backup, choose Edit saved decision, then confirm Save decision. '
+        'The imported choice stays unchanged until you explicitly save a replacement.</p>'
+        '<p id="review-counts" aria-live="polite"></p><p id="readiness"></p>'
+        '<button type="button" id="export">Export review JSON</button> '
+        '<button type="button" id="draft">Download draft backup</button> '
+        '<button type="button" id="copy-json">Copy JSON backup</button>'
+        '<section id="manual-backup" hidden><label>Backup JSON '
+        '<textarea id="manual-json" readonly rows="8"></textarea></label>'
+        '<p>Copy this text into an editor and save it in a folder you can find, under the suggested '
+        '.json filename. Choose UTF-8 and ensure the file extension is .json.</p></section>'
+        '<label>Restore a downloaded JSON backup <input id="restore" type="file" accept=".json,application/json"></label>'
+        '<p>Last requested filename <output id="export-filename">None</output></p>'
+        '<button type="button" id="verify-download" disabled>I found this download on disk</button>'
+        '<p id="notice" role="status">Decisions stay in this tab until you download a copy.</p></header>'
         + "".join(cards) + f"<script>{SCRIPT}</script></body></html>\n"
     )
 
@@ -342,21 +540,49 @@ def build(workspace, output):
     return pairs, result
 
 
+def read_submission(path):
+    if path.name.strip("<>").upper() in {"PATH_TO_EXPORTED_JSON", "ACTUAL_FILE_PATH"}:
+        raise ValueError("Replace the placeholder with the actual JSON file shown in browser Downloads (Ctrl+J).")
+    if not path.is_file():
+        raise ValueError(f"Review export not found: {path}. In browser Downloads (Ctrl+J), use Show in folder and copy the actual file path.")
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as error:
+        raise ValueError(
+            f"Cannot read review export {path}: invalid JSON at line {error.lineno}, column {error.colno}. "
+            "Export again or save the full copied JSON text."
+        ) from error
+    except (UnicodeError, OSError) as error:
+        raise ValueError(f"Cannot read review export {path}: {error}") from error
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("validate",))
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
-    parser.add_argument("--decisions", type=Path, help="Viewer-exported JSON; omission validates the pending baseline")
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--decisions", type=Path, help="Actual path to a viewer-exported JSON")
+    inputs.add_argument("--baseline", action="store_true", help="Explicitly validate the pending project baseline")
     args = parser.parse_args()
+    try:
+        payload = read_submission(args.decisions) if args.decisions else None
+    except ValueError as error:
+        parser.error(str(error))
     workspace = args.workspace.resolve()
     folder = workspace / "reports/groundnut"
     verify_hashes(folder, {f"{REVIEW}.csv": INPUTS[f"{REVIEW}.csv"]})
     pairs = identified_pairs(read_csv(folder / f"{REVIEW}.csv"))
-    payload = json_from(args.decisions) if args.decisions else {
-        "schema_version": 1, "scenario_manifest_sha256": MANIFEST_SHA,
-        "decisions": read_csv(folder / CSV),
-    }
-    result = validate_export(payload, pairs)
+    if args.baseline:
+        payload = {
+            "schema_version": 1, "scenario_manifest_sha256": MANIFEST_SHA,
+            "decisions": read_csv(folder / CSV),
+        }
+    try:
+        result = validate_export(payload, pairs)
+    except ValueError as error:
+        parser.error(str(error))
+    if result["missing_review"]:
+        result["submission_notice"] = f"{result['missing_review']} pairs have no saved review."
     approval = json_from(folder / HOLDS)
     _, verified_approval = verify_inputs(workspace)
     if approval != verified_approval:
