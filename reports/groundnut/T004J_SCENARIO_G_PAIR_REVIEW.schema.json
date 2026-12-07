@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agrivision:schemas:scenario-g-pair-review:v2",
+  "title": "AgriVision Scenario G 25-pair review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_type",
+    "status",
+    "scenario",
+    "exported_at_utc",
+    "manifest_sha256",
+    "pair_inventory_sha256",
+    "reviewers",
+    "unresolved_risk_disposition",
+    "pairs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "document_type": {
+      "const": "SCENARIO_G_25_PAIR_REVIEW"
+    },
+    "status": {
+      "const": "REVIEWED"
+    },
+    "scenario": {
+      "const": "G"
+    },
+    "exported_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "pair_inventory_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reviewers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_owner",
+        "independent_reviewer"
+      ],
+      "properties": {
+        "dataset_owner": {
+          "$ref": "#/$defs/dataset_owner"
+        },
+        "independent_reviewer": {
+          "$ref": "#/$defs/independent_reviewer"
+        }
+      }
+    },
+    "unresolved_risk_disposition": {
+      "$ref": "#/$defs/unresolved_risk_disposition"
+    },
+    "pairs": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": {
+        "$ref": "#/$defs/pair"
+      }
+    }
+  },
+  "$defs": {
+    "dataset_owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "organization",
+        "role",
+        "signature",
+        "decision_date_utc"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "const": "dataset_owner"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_date_utc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "independent_reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "organization",
+        "role",
+        "signature",
+        "decision_date_utc"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "const": "independent_reviewer"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_date_utc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "unresolved_risk_disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "rationale",
+        "evidence_references"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "ACCEPTED",
+            "REMEDIATION_COMPLETE"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_references": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inventory_id",
+        "candidate_id",
+        "record_a",
+        "record_b",
+        "decision",
+        "observations",
+        "evidence",
+        "evidence_references",
+        "reviewer",
+        "saved_at_utc",
+        "unknown_provenance_acknowledged"
+      ],
+      "properties": {
+        "inventory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_a": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_b": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "enum": [
+            "CONFIRMED_EQUIVALENT",
+            "CONFIRMED_DISTINCT",
+            "UNRESOLVED"
+          ]
+        },
+        "observations": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_references": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "saved_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "unknown_provenance_acknowledged": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_image_ancestry",
+            "capture_identity",
+            "specimen_identity",
+            "augmentation_lineage"
+          ],
+          "properties": {
+            "source_image_ancestry": {
+              "const": true
+            },
+            "capture_identity": {
+              "const": true
+            },
+            "specimen_identity": {
+              "const": true
+            },
+            "augmentation_lineage": {
+              "const": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "document_type": "SCENARIO_G_25_PAIR_REVIEW",
+  "status": "IN_PROGRESS",
+  "scenario": "G",
+  "exported_at_utc": "2026-12-06T14:01:00.000Z",
+  "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pair_inventory_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "reviewers": {},
+  "unresolved_risk_disposition": {
+    "decision": "",
+    "rationale": "",
+    "evidence_references": []
+  },
+  "pairs": [
+    {
+      "inventory_id": "synthetic-pair-01",
+      "candidate_id": "synthetic-candidate-01",
+      "record_a": "synthetic-record-a-01",
+      "record_b": "synthetic-record-b-01",
+      "decision": "UNRESOLVED",
+      "observations": "Synthetic observation.",
+      "evidence": "Synthetic unresolved reason.",
+      "evidence_references": [
+        "Synthetic/a.jpg"
+      ],
+      "reviewer": "Synthetic Owner",
+      "saved_at_utc": "2026-12-06T14:00:00.000Z",
+      "unknown_provenance_acknowledged": {
+        "source_image_ancestry": true,
+        "capture_identity": true,
+        "specimen_identity": true,
+        "augmentation_lineage": true
+      }
+    }
+  ],
+  "form_drafts": []
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SYNTHETIC ONLY — Scenario G review browser test</title>
+</head>
+<body data-manifest-sha256="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      data-inventory-sha256="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb">
+  <header>
+    <h1>SYNTHETIC ONLY — do not submit these records</h1>
+    <p id="review-status"></p>
+    <p id="final-readiness"></p>
+    <button id="export-review" type="button" disabled>Export final review JSON</button>
+    <button id="download-draft" type="button">Download draft backup</button>
+    <button id="copy-backup" type="button">Copy JSON backup</button>
+    <input id="restore-file" type="file">
+    <output id="backup-name"></output>
+    <button id="confirm-backup" type="button" disabled>Confirm I saved this backup</button>
+    <p id="notice"></p>
+    <output id="browser-test-results"></output>
+    <section id="manual-backup" hidden><textarea id="backup-text"></textarea></section>
+    <input id="owner-name" class="reviewer-field">
+    <input id="owner-organization" class="reviewer-field">
+    <input id="owner-signature" class="reviewer-field">
+    <input id="owner-date" class="reviewer-field" type="datetime-local">
+    <input id="independent-name" class="reviewer-field">
+    <input id="independent-organization" class="reviewer-field">
+    <input id="independent-signature" class="reviewer-field">
+    <input id="independent-date" class="reviewer-field" type="datetime-local">
+    <select id="risk-decision">
+      <option value="">Choose explicitly</option>
+      <option value="ACCEPTED">Accept</option>
+      <option value="REMEDIATION_COMPLETE">Remediated</option>
+    </select>
+    <textarea id="risk-rationale"></textarea>
+    <textarea id="risk-references"></textarea>
+  </header>
+  <main id="pairs"></main>
+  <textarea id="inventory-data" hidden>[{"inventory_id":"synthetic-pair-01","candidate_id":"synthetic-candidate-01","relationship_type":"T004D_HISTORICAL_PAIR","historical_submission_status":"Synthetic audit context only","current_ledger_status":"UNRESOLVED","record_a":"synthetic-record-a-01","record_b":"synthetic-record-b-01","source_a":"Synthetic/a.jpg","source_b":"Synthetic/b.jpg","class_a":"class_a","class_b":"class_a","scenario_g_partition_a":"train","scenario_g_partition_b":"val","publisher_split_a":"train","publisher_split_b":"test","dhash_a":"0000000000000000","dhash_b":"0000000000000001","sha256_a":"1111111111111111111111111111111111111111111111111111111111111111","sha256_b":"2222222222222222222222222222222222222222222222222222222222222222","width_a":"8","height_a":"8","format_a":"JPEG","width_b":"8","height_b":"8","format_b":"JPEG","hamming_distance":"1","cross_label":"0","cross_publisher_split":"1"},{"inventory_id":"synthetic-pair-02","candidate_id":"synthetic-candidate-02","relationship_type":"SCENARIO_C_RESIDUAL_CANDIDATE","historical_submission_status":"No historical submission","current_ledger_status":"UNRESOLVED","record_a":"synthetic-record-a-02","record_b":"synthetic-record-b-02","source_a":"Synthetic/c.jpg","source_b":"Synthetic/d.jpg","class_a":"class_b","class_b":"class_b","scenario_g_partition_a":"test","scenario_g_partition_b":"test","publisher_split_a":"train","publisher_split_b":"test","dhash_a":"0000000000000010","dhash_b":"0000000000000011","sha256_a":"3333333333333333333333333333333333333333333333333333333333333333","sha256_b":"4444444444444444444444444444444444444444444444444444444444444444","width_a":"8","height_a":"8","format_a":"JPEG","width_b":"8","height_b":"8","format_b":"JPEG","hamming_distance":"1","cross_label":"0","cross_publisher_split":"1"}]</textarea>
+  <script src="../../reports/groundnut/T004J_SCENARIO_G_REVIEW.js"></script>
+  <script>
+    if (location.hash === '#browser-tests') {
+      const runner = document.createElement('script');
+      runner.src = 'T004J_SCENARIO_G_REVIEW_BROWSER_TEST.js';
+      document.body.append(runner);
+    }
+  </script>
+</body>
+</html>

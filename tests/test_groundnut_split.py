@@ -5,6 +5,7 @@ import pytest
 from agrivision.datasets.groundnut_split import (
     FILES,
     LABELS,
+    MANIFEST,
     POLICY,
     PROPOSAL,
     RATIOS,
@@ -74,11 +75,15 @@ def test_materialization_approval_cannot_apply_pending_holds(tmp_path):
         (tmp_path / name).touch()
     write_json(tmp_path / POLICY, {"records": [{"record_id": "a", "decision_state": "PENDING_REVIEW"}]})
     write_json(tmp_path / PROPOSAL, {
+        "scenario": "B",
+        "scenario_manifest_sha256": sha256_file(tmp_path / MANIFEST),
         "status": "PROVISIONAL_UNAPPROVED",
         "artifact_sha256": {name: sha256_file(tmp_path / name) for name in FILES if name != PROPOSAL},
     })
     approval = tmp_path / "approval.json"
     decision = {
+        "scenario": "B",
+        "manifest_sha256": sha256_file(tmp_path / MANIFEST),
         "reviewer": "fixture", "materialization": "APPROVED",
         "proposal_sha256": sha256_file(tmp_path / PROPOSAL),
         "policy_sha256": sha256_file(tmp_path / POLICY), "record_decisions": {"a": "PENDING_REVIEW"},
@@ -86,14 +91,33 @@ def test_materialization_approval_cannot_apply_pending_holds(tmp_path):
     approval.write_text(json.dumps(decision))
     with pytest.raises(PermissionError, match="separate approval file"):
         require_approval(tmp_path, approval, False)
-    with pytest.raises(PermissionError, match="explicit approval"):
-        require_approval(tmp_path, approval, True)
+    with pytest.raises(PermissionError, match="All scenario holds"):
+        require_approval(tmp_path, approval, True, sha256_file(approval))
     decision["record_decisions"]["a"] = "APPROVED_EXCLUSION"
     approval.write_text(json.dumps(decision))
-    assert require_approval(tmp_path, approval, True) == {"a"}
-    (tmp_path / next(name for name in FILES if name not in {PROPOSAL, POLICY})).write_text("changed")
+    assert require_approval(tmp_path, approval, True, sha256_file(approval)) == {"a"}
+    changed = next(name for name in FILES if name not in {PROPOSAL, POLICY, MANIFEST})
+    (tmp_path / changed).write_text("changed")
     with pytest.raises(ValueError, match="checksums"):
-        require_approval(tmp_path, approval, True)
+        require_approval(tmp_path, approval, True, sha256_file(approval))
+
+
+def test_scenario_b_approval_rejects_non_b_proposals(tmp_path):
+    for name in FILES:
+        (tmp_path / name).touch()
+    write_json(tmp_path / POLICY, {"records": []})
+    write_json(tmp_path / PROPOSAL, {
+        "scenario": "C",
+        "status": "PROVISIONAL_UNAPPROVED",
+        "artifact_sha256": {
+            name: sha256_file(tmp_path / name) for name in FILES if name != PROPOSAL
+        },
+    })
+    approval = tmp_path / "approval.json"
+    approval.write_text(json.dumps({"scenario": "C"}))
+
+    with pytest.raises(PermissionError, match="Scenario B materializer accepts only"):
+        require_approval(tmp_path, approval, True, sha256_file(approval))
 
 
 def test_copy_is_idempotent_and_preserves_source(tmp_path):

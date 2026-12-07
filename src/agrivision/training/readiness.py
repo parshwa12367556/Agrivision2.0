@@ -1,7 +1,9 @@
 """Fail-closed readiness checks for the approved Groundnut training dataset."""
 
+import hashlib
 import json
 import tempfile
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from agrivision.datasets.groundnut_decisions import validate_export, verify_inputs
@@ -93,6 +95,117 @@ def _reject_links(root):
         raise ValueError(f"Dataset roots cannot be links: {root}")
     if any(path.is_symlink() or is_junction(path) for path in root.rglob("*")):
         raise ValueError(f"Dataset trees cannot contain links: {root}")
+
+
+def _tree_sha256(root):
+    root = Path(root).resolve(strict=True)
+    records = []
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            raise ValueError(f"Dataset output cannot contain symlinks: {path}")
+        if not path.is_file():
+            continue
+        records.append({
+            "path": path.relative_to(root).as_posix(),
+            "sha256": sha256_file(path),
+        })
+    payload = json.dumps(records, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _validate_signed_reviewers(reviewers):
+    required = ("dataset_owner", "independent_reviewer")
+    if not isinstance(reviewers, dict) or set(reviewers) != set(required):
+        raise PermissionError("Training authorization requires two independent reviewers")
+    names = set()
+    signatures = set()
+    for role in required:
+        record = reviewers[role]
+        if not isinstance(record, dict):
+            raise PermissionError(f"Training authorization is missing {role}")
+        for field in ("name", "organization", "role", "signature"):
+            value = record.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise PermissionError(f"Training {role} requires {field}")
+        if record["role"] != role:
+            raise PermissionError(f"Training reviewer role does not match {role}")
+        date = record.get("decision_date_utc")
+        if not isinstance(date, str) or not date.endswith("Z"):
+            raise PermissionError(f"Training {role} requires a UTC signature date")
+        try:
+            parsed = datetime.fromisoformat(date[:-1] + "+00:00")
+        except ValueError as error:
+            raise PermissionError(f"Training {role} date is invalid") from error
+        if parsed.utcoffset() != timedelta(0):
+            raise PermissionError(f"Training {role} date must be UTC")
+        names.add(record["name"].strip().casefold())
+        signatures.add(record["signature"].strip())
+    if len(names) != 2 or len(signatures) != 2:
+        raise PermissionError("Training authorization requires distinct reviewer signatures")
+
+
+def validate_training_authorization(
+    *,
+    approval,
+    approval_sha256,
+    readiness,
+    explicitly_authorized,
+):
+    """Require a separately signed, hash-bound approval to start any training run."""
+    if explicitly_authorized is not True or approval is None:
+        raise PermissionError("Training requires a separate explicit authorization file")
+    _require_sha256(approval_sha256, "Training approval SHA-256")
+    approval = Path(approval)
+    if approval.is_symlink() or not approval.is_file():
+        raise FileNotFoundError("Training authorization file is missing or linked")
+    if sha256_file(approval) != approval_sha256:
+        raise PermissionError("Training authorization SHA-256 does not match")
+    document = json.loads(approval.read_text(encoding="utf-8"))
+    if not isinstance(document, dict) or (
+        document.get("schema_version") != 1
+        or document.get("document_type") != "GROUNDNUT_TRAINING_AUTHORIZATION"
+        or document.get("status") != "APPROVED_FOR_TRAINING"
+        or document.get("decision") != "APPROVED"
+        or document.get("scenario") != readiness.get("scenario")
+        or document.get("manifest_sha256") != readiness.get("manifest_sha256")
+        or document.get("archive_sha256") != readiness.get("archive_sha256")
+        or document.get("materialization_approval_sha256")
+        != readiness.get("materialization_approval_sha256")
+        or document.get("train_val_output_sha256")
+        != readiness.get("train_val_output_sha256")
+        or document.get("independent_test_output_sha256")
+        != readiness.get("independent_test_output_sha256")
+    ):
+        raise PermissionError("Training authorization does not bind to the validated dataset")
+    _validate_signed_reviewers(document.get("reviewers"))
+    decision_date = document.get("decision_date_utc")
+    if not isinstance(decision_date, str) or not decision_date.endswith("Z"):
+        raise PermissionError("Training authorization requires a UTC decision date")
+    try:
+        parsed = datetime.fromisoformat(decision_date[:-1] + "+00:00")
+    except ValueError as error:
+        raise PermissionError("Training authorization decision date is invalid") from error
+    if parsed.utcoffset() != timedelta(0):
+        raise PermissionError("Training authorization decision date must be UTC")
+    if not isinstance(document.get("rationale"), str) or not document["rationale"].strip():
+        raise PermissionError("Training authorization requires a rationale")
+    train_root = Path(readiness["train_val_root"]).resolve(strict=True)
+    test_root = Path(readiness["independent_test_root"]).resolve(strict=True)
+    _reject_links(train_root)
+    _reject_links(test_root)
+    if (
+        train_root == test_root
+        or train_root in test_root.parents
+        or test_root in train_root.parents
+        or _tree_sha256(train_root) != readiness["train_val_output_sha256"]
+        or _tree_sha256(test_root) != readiness["independent_test_output_sha256"]
+    ):
+        raise PermissionError("Training dataset output changed after readiness validation")
+    return {
+        "training_approval_sha256": approval_sha256,
+        "scenario": readiness["scenario"],
+        "manifest_sha256": readiness["manifest_sha256"],
+    }
 
 
 def validate_review_export(review_export, pairs):
@@ -212,14 +325,19 @@ def validate_training_readiness(
     test_rows = [row for row in rows if row["partition"] == "test"]
     _verify_test_partition(independent_test_root, test_rows)
     return {
+        "scenario": "B",
         "review_validation": review,
         "review_export_sha256": sha256_file(review_export),
         "archive_sha256": archive_sha256,
         "manifest_sha256": manifest_sha256,
+        "manifest_path": str(manifest_path.resolve(strict=True)),
         "policy_sha256": policy_sha256,
+        "materialization_approval_sha256": approval_sha256,
         "classes": training_data["classes"],
         "counts": PARTITION_COUNTS,
         "train_val_root": str(train_val_root),
         "independent_test_root": str(independent_test_root),
+        "train_val_output_sha256": _tree_sha256(train_val_root),
+        "independent_test_output_sha256": _tree_sha256(independent_test_root),
         "test_partition_excluded": True,
     }

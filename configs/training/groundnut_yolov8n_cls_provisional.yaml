@@ -1,0 +1,15 @@
+crop_id: groundnut
+experiment_label: PROVISIONAL_EXPERIMENT
+model: yolov8n-cls
+task: classify
+imgsz: 224
+epochs: 50
+pilot_epochs: 3
+batch: 16
+device: 0
+seed: 42
+optimizer: AdamW
+patience: 10
+val: true
+save: true
+deterministic: true

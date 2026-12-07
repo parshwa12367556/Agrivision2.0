@@ -1,0 +1,47 @@
+{
+  "document_type": "SCENARIO_SELECTION_AND_MATERIALIZATION_AUTHORIZATION",
+  "hold_scope_warning": "The referenced approved-holds record is scoped to Scenario B. It is not a Scenario G selection or materialization approval. A human must explicitly review and bind the unchanged 18-hold policy to G.",
+  "materialization_authorization": {
+    "authorization_date_utc": "",
+    "authorized_by": "",
+    "explicit_authorization": false,
+    "signature": "",
+    "status": "NOT_APPROVED"
+  },
+  "proposed_scenario": "G",
+  "required_hashes": {
+    "approved_holds_path": "reports/groundnut/T004D_APPROVED_HOLDS.json",
+    "approved_holds_sha256": "de83aa657ea9298f005bea9a2e3be6fb3c8aec3a9bf8c8474e70fa56ce66c1e7",
+    "exclusion_policy_path": "reports/groundnut/T004C_SCENARIO_B_BUNDLE/t004_exclusion_policy.json",
+    "exclusion_policy_sha256": "b8b52343828de82c4a6bfa1725bb673d9e44321ee489258bfc2c6c26d4154a42",
+    "manifest_path": "reports/groundnut/T004G_RISK_OPTIMIZED/T004G_RISK_OPTIMIZED_MANIFEST.csv",
+    "manifest_sha256": "2dadc6830da158299ac06a5238a4f8e978f19b2a6be37b0ad59dd04ee94cf339",
+    "proposal_path": "reports/groundnut/T004H_APPROVAL_PREFLIGHT/T004H_SCENARIO_G_PROPOSAL.json",
+    "proposal_sha256": "018a1a8d40706d73de88d37a878fc33128d06b5990292274b769e38cd6dc5e39",
+    "source_archive_sha256": "b15a69b3ce431ae239e96d94fd2d68b02f6a4fb95e70c7c419c8860e42b387c3"
+  },
+  "review_requirements": [
+    "Review all 12 unresolved historical pairs and 13 additional screening candidates.",
+    "Resolve the discrepancy between the unresolved ledger and preserved unsupported historical submissions.",
+    "Confirm all six class mappings, split counts, full-graph precautionary grouping, and 18 holds.",
+    "Acknowledge UNKNOWN image ancestry, specimen identity, and augmentation lineage."
+  ],
+  "reviewer": {
+    "comments": "",
+    "decision_date_utc": "",
+    "name": "",
+    "organization": "",
+    "role": "",
+    "signature": ""
+  },
+  "schema_version": 1,
+  "selection_decision": "PENDING_HUMAN_REVIEW",
+  "status": "DRAFT_UNSIGNED_NOT_APPROVED",
+  "training_authorization": {
+    "authorization_date_utc": "",
+    "authorized_by": "",
+    "explicit_authorization": false,
+    "signature": "",
+    "status": "NOT_APPROVED"
+  }
+}

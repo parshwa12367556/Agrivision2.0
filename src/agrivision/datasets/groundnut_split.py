@@ -279,18 +279,26 @@ def require_approval(bundle, approval, explicit, approval_sha256=None):
     approval_bytes = approval.read_bytes()
     proposal_path, policy_path = bundle / PROPOSAL, bundle / POLICY
     proposal = json_from(proposal_path)
-    if proposal.get("scenario") == "B" and not approval_sha256:
+    scenario = proposal.get("scenario")
+    if scenario != "B":
+        raise PermissionError(
+            "The Scenario B materializer accepts only Scenario B; use a scenario-specific gate"
+        )
+    if not approval_sha256:
         raise PermissionError("Scenario B requires a separately supplied approval document SHA-256")
-    if approval_sha256 and hashlib.sha256(approval_bytes).hexdigest() != approval_sha256:
+    if hashlib.sha256(approval_bytes).hexdigest() != approval_sha256:
         raise PermissionError("Approval document SHA-256 does not match")
     decision = json.loads(approval_bytes)
-    if proposal.get("scenario") == "B" and (
+    if not isinstance(decision, dict):
+        raise PermissionError("Scenario B approval document must be a JSON object")
+    if (
         decision.get("scenario") != "B"
         or decision.get("manifest_sha256") != proposal.get("scenario_manifest_sha256")
         or decision.get("manifest_sha256") != sha256_file(bundle / MANIFEST)
     ):
         raise PermissionError("Approval must select Scenario B and its exact manifest hash")
-    if (not decision.get("reviewer", "").strip()
+    if (not isinstance(decision.get("reviewer"), str)
+            or not decision["reviewer"].strip()
             or decision.get("proposal_sha256") != sha256_file(proposal_path)
             or decision.get("policy_sha256") != sha256_file(policy_path)):
         raise PermissionError("Approval must name a reviewer and match the exact proposal and policy hashes")
@@ -374,17 +382,49 @@ def materialize(workspace, bundle, approval=None, explicit=False, approval_sha25
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("dry-run", "materialize"))
+    parser.add_argument("--scenario", choices=("B", "G"), default="B")
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--reviewed-relationships", type=Path)
+    parser.add_argument("--pair-review", type=Path)
     parser.add_argument("--approval", type=Path)
     parser.add_argument("--approval-sha256")
     parser.add_argument("--approve-materialization", action="store_true")
     args = parser.parse_args()
-    if args.mode == "dry-run":
-        result = verify_and_plan(args.workspace.resolve(), args.bundle.resolve(), args.reviewed_relationships)
+    workspace = args.workspace.resolve()
+    bundle = args.bundle.resolve()
+    if args.scenario == "G":
+        from agrivision.datasets.groundnut_scenario_g_gate import (
+            materialize_scenario_g,
+            validate_g_pair_review,
+            validate_scenario_g_bundle,
+        )
+
+        if args.mode == "dry-run":
+            context = validate_scenario_g_bundle(workspace, bundle)
+            validate_g_pair_review(context)
+            result = {
+                "scenario": "G",
+                "manifest_sha256": context["artifact_sha256"]["manifest"],
+                "source_records": len(context["rows"]),
+                "assigned_records": sum(bool(row["partition"]) for row in context["rows"]),
+                "held_records": len(context["held_ids"]),
+                "candidate_relationships": context["summary"]["near_candidates"]["total"],
+                "status": "VALIDATION_ONLY_NO_MATERIALIZATION",
+            }
+        else:
+            result = materialize_scenario_g(
+                workspace,
+                args.approval,
+                args.approval_sha256,
+                args.pair_review,
+                bundle,
+                args.approve_materialization,
+            )
+    elif args.mode == "dry-run":
+        result = verify_and_plan(workspace, bundle, args.reviewed_relationships)
     else:
-        result = {"images": materialize(args.workspace.resolve(), args.bundle.resolve(),
+        result = {"images": materialize(workspace, bundle,
                                         args.approval, args.approve_materialization,
                                         args.approval_sha256)}
     print(json.dumps(result, indent=2, sort_keys=True))
